@@ -3,49 +3,34 @@ import { Text, View, TextInput, TouchableOpacity, StyleSheet } from "react-nativ
 
 export default function Index() {
   return (
-    <View
-      style={styles.main}
-    >
-      <View
-        style={styles.cont1}
-      >
-        <View style={styles.flex}>
-          <Text style={styles.label}>Label 1:</Text>
-          <TextInput
-            placeholder="Enter something"
-            style={styles.input}
-          />
+    <View style={styles.main}>
+      <View style={styles.cont1}>
+        
+        <View style={styles.formGroup}>
+          <Text style={styles.label}>Last Name:</Text>
+          <TextInput placeholder="Enter last name" style={styles.input} />
         </View>
 
-        <View style={styles.flex}>
-          <Text style={styles.label}>Label 2:</Text>
-          <TextInput
-            placeholder="Enter something"
-            style={styles.input}
-          />
+        <View style={styles.formGroup}>
+          <Text style={styles.label}>First Name:</Text>
+          <TextInput placeholder="Enter first name" style={styles.input} />
         </View>
 
-        <View style={styles.flex}>
-          <Text style={styles.label}>Label 3:</Text>
-          <TextInput
-            placeholder="Enter something"
-            style={styles.input}
-          />
+        <View style={styles.formGroup}>
+          <Text style={styles.label}>Year & Section:</Text>
+          <TextInput placeholder="Enter year & section" style={styles.input} />
         </View>
 
-        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <TouchableOpacity
-            style={styles.submit}
-          >
-            <Text style={{ color: "white" }}>Submit</Text>
+        <View style={styles.btnRow}>
+          <TouchableOpacity style={styles.submit}>
+            <Text style={styles.btnText}>Present</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.cancel}
-          >
-            <Text style={{ color: "white" }}>Cancel</Text>
+          <TouchableOpacity style={styles.cancel}>
+            <Text style={styles.btnText}>Absent</Text>
           </TouchableOpacity>
         </View>
+
       </View>
     </View>
   );
@@ -57,37 +42,44 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#f0f0f0",
+    padding: 20,
   },
-  
+
   cont1: {
-    width: "50%",
+    width: "90%",  // ✅ make it responsive
     padding: 20,
     backgroundColor: "white",
     borderRadius: 10,
     elevation: 5,
   },
 
-  flex: {
-    flexDirection: "row",
+  formGroup: {
+    marginBottom: 15,
   },
 
   label: {
-    alignContent: "center",
-    paddingRight: 10,
+    marginBottom: 5,
+    fontWeight: "600",
+    fontSize: 16,
   },
 
   input: {
-    width: "90%",
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 5,
     padding: 10,
-    marginBottom: 10,
+    fontSize: 15,
+  },
+
+  btnRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 20,
   },
 
   submit: {
     backgroundColor: "#4CAF50",
-    padding: 10,
+    padding: 12,
     borderRadius: 5,
     width: "48%",
     alignItems: "center",
@@ -95,10 +87,14 @@ const styles = StyleSheet.create({
 
   cancel: {
     backgroundColor: "#f44336",
-    padding: 10,
+    padding: 12,
     borderRadius: 5,
     width: "48%",
     alignItems: "center",
-  }
+  },
 
-})
+  btnText: {
+    color: "white",
+    fontWeight: "600",
+  },
+});
